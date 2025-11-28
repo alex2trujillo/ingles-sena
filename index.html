@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Alex Trujillo – English Learning Blog</title>
+<meta name="description" content="Blog de aprendizaje de inglés - Alex Trujillo (SENA)">
+
+<style>
+  :root{
+    --azul-1: #007bff;
+    --azul-2: #0056b3;
+    --fondo: #f4f8ff;
+    --card: #ffffff;
+    --texto: #133;
+    --muted: #6b7785;
+    --glass: rgba(255,255,255,0.6);
+    --radius: 12px;
+    --maxw: 1100px;
+  }
+  [data-theme="dark"]{
+    --fondo: #071127;
+    --card: #061524;
+    --texto: #dce8ff;
+    --muted: #97a8d9;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(0,123,255,0.06), transparent),
+                linear-gradient(180deg,#f7fbff, var(--fondo));
+    color:var(--texto);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    scroll-behavior:smooth;
+  }
+
+  .wrap{max-width:var(--maxw);margin:30px auto;padding:20px}
+
+  /* NAV */
+  .nav{
+    position:sticky; top:12px; z-index:999;
+    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+    border-radius:20px;
+    padding:10px 16px;
+    display:flex; align-items:center; gap:16px;
+    box-shadow:0 8px 30px rgba(10,30,80,0.08);
+  }
+  [data-theme="dark"] .nav{
+    background: linear-gradient(180deg, rgba(6,21,36,0.6), rgba(6,21,36,0.35));
+  }
+  .brand{font-weight:700;color:var(--azul-2);font-size:18px}
+  .menu{margin-left:auto;display:flex;gap:12px;align-items:center}
+  .menu a{color:var(--azul-2);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px}
+  .menu a:hover{background:rgba(0,123,255,0.08)}
+  .btn{
+    background:linear-gradient(180deg,var(--azul-1),var(--azul-2));
+    color:white;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700;
+    box-shadow:0 6px 18px rgba(3,74,148,0.18);
+  }
+  .icon-btn{background:transparent;border:0;cursor:pointer;color:var(--muted)}
+
+  /* HEADER */
+  header.hero{
+    margin-top:18px;
+    background: linear-gradient(90deg, rgba(0,123,255,0.10), rgba(0,91,181,0.03));
+    padding:36px;border-radius:16px;display:flex;gap:24px;align-items:center;
+  }
+  .hero-left{flex:1}
+  .hero h1{margin:0;font-size:36px;color:var(--azul-2)}
+  .hero p{margin:10px 0;color:var(--muted)}
+
+  /* LAYOUT */
+  .grid{display:grid;grid-template-columns:2fr 360px;gap:22px;margin-top:22px}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.menu{display:none}}
+
+  /* POST CARD */
+  .post{
+    background:var(--card); border-radius:var(--radius); padding:20px;
+    box-shadow:0 8px 30px rgba(14,35,80,0.06);
+    transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+    transform-origin:center;
+  }
+  .post:hover{transform:translateY(-6px); box-shadow:0 18px 40px rgba(14,35,80,0.12)}
+  .post h2{margin:0 0 6px 0; color:var(--azul-2)}
+  .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+  .image{
+    width:100%; overflow:hidden; border-radius:10px; margin:12px 0;
+    box-shadow:0 10px 30px rgba(12,40,80,0.06);
+  }
+  .image img{width:100%;height:auto;display:block;transition:transform .4s}
+  .image img:hover{transform:scale(1.03)}
+
+  .small{font-size:13px;color:var(--muted)}
+
+  /* SIDEBAR */
+  aside .card{background:linear-gradient(180deg,var(--card),var(--glass)); padding:16px;border-radius:12px; margin-bottom:14px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{background:rgba(0,123,255,0.08);color:var(--azul-2);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+
+  /* LIGHTBOX */
+  .lightbox{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,6,12,0.6);
+    padding:20px;opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:92%;max-height:86%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+  /* FOOTER */
+  footer{margin-top:28px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+
+  /* BACK TO TOP */
+  #backTop{
+    position:fixed; right:18px; bottom:18px; background:var(--azul-1); color:white;border:0;padding:10px 12px;border-radius:10px;cursor:pointer;box-shadow:0 10px 30px rgba(3,74,148,0.2);
+  }
+
+  /* COLLAPSIBLE */
+  .collapser{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .collapse-content{max-height:0;overflow:hidden;transition:max-height .35s ease}
+
+  /* subtle reveal for sections */
+  .reveal{opacity:0;transform:translateY(16px);transition:all .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Main navigation">
+    <div class="brand">Alex Trujillo — English Blog</div>
+    <div class="menu">
+      <a href="#intro">Home</a>
+      <a href="#food">Food</a>
+      <a href="#travel">Travel</a>
+      <a href="#critical">Critical Thinking</a>
+      <a href="#crime">Crime</a>
+      <a href="#hobbies">Hobbies</a>
+      <button class="btn" id="themeToggle" title="Toggle dark mode">Dark</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-left">
+      <h1 id="intro">Welcome to my English Blog</h1>
+      <p>Hi — I am Alex Trujillo. This blog shows the activities, reflections and multimedia work from my English course at SENA. Images used are food and travel scenes without people.</p>
+    </div>
+    <div style="width:260px">
+      <div class="card" style="padding:14px;border-radius:12px;background:linear-gradient(180deg,var(--card),var(--glass));box-shadow:0 12px 30px rgba(3,74,148,0.06)">
+        <p class="small" style="margin:0 0 10px 0"><strong>Deliverable:</strong></p>
+        <p class="small" style="margin:0">Web blog for SENA project — ready to upload. Replace images and publish.</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" onclick="downloadHTML()">Download</button>
+          <button class="icon-btn" title="Preview" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">Preview ↓</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- GRID: MAIN + SIDEBAR -->
+  <div class="grid">
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- FOOD -->
+      <article class="post reveal" id="food">
+        <h2>My Favorite Food</h2>
+        <div class="meta">Culture • Daily life</div>
+        <p>I love coffee and traditional dishes. Food is part of my routine and learning vocabulary around meals helped me a lot.</p>
+        <div class="image">
+          <img src="cafe.jpg" alt="Coffee cup" data-full="AQUI-LA-IMAGEN-COFFEE">
+        </div>
+        <p class="small">Image: cup of coffee (no people).</p>
+      </article>
+
+      <!-- TRAVEL -->
+      <article class="post reveal" id="travel">
+        <h2>Travel Experiences</h2>
+        <div class="meta">Places • Nature</div>
+        <p>Traveling helps me practice English, discover new vocabulary and be exposed to different cultures. I want to visit Santa Marta and Tayrona Park.</p>
+        <div class="image">
+          <img src="playa.jpg" alt="Beach" data-full="AQUI-LA-IMAGEN-BEACH">
+        </div>
+
+        <p>Also, the feeling of flying inspires creativity and motivates me to study more.</p>
+        <div class="image">
+          <img src="viaje.jpg" alt="Airplane wing" data-full="AQUI-LA-IMAGEN-AIRPLANE">
+        </div>
+      </article>
+
+      <!-- CRITICAL THINKING -->
+      <article class="post reveal" id="critical">
+        <h2>Critical Thinking & Media Literacy</h2>
+        <div class="meta">Analysis • Digital skills</div>
+        <p>In class we learned to detect misinformation, check sources and evaluate evidence. Critical thinking is a skill we use daily to understand news and social media.</p>
+
+        <div class="image">
+          <img src="aptop.jpg" alt="Laptop with news" data-full="AQUI-LA-IMAGEN-LAPTOP">
+        </div>
+
+        <div class="collapser" style="margin-top:6px">
+          <strong>Quick checklist</strong>
+          <button class="btn" onclick="toggleCollapse('check')">Show</button>
+        </div>
+        <div id="check" class="collapse-content" style="padding-top:10px">
+          <ul>
+            <li>Check the source</li>
+            <li>Look for evidence</li>
+            <li>Compare multiple sources</li>
+            <li>Think about the author's purpose</li>
+          </ul>
+        </div>
+
+        <div class="image" style="margin-top:12px">
+          <img src="magnifying glass.jpg" alt="Magnifying glass on newspaper" data-full="AQUI-LA-IMAGEN-MAGNIFY">
+        </div>
+      </article>
+
+      <!-- CRIME -->
+      <article class="post reveal" id="crime">
+        <h2>Crime and Punishment</h2>
+        <div class="meta">Justice • Society</div>
+        <p>We discussed the reasons why societies punish certain actions, alternatives to prison and the importance of a fair legal system.</p>
+
+        <div class="image">
+          <img src="gavel.jpg" alt="Gavel" data-full="AQUI-LA-IMAGEN-GAVEL">
+        </div>
+
+        <p>Balance between rehabilitation and safety is essential for justice.</p>
+
+        <div class="image">
+          <img src="scales.jpg" alt="Scales of justice" data-full="AQUI-LA-IMAGEN-SCALES">
+        </div>
+      </article>
+
+      <!-- HOBBIES -->
+      <article class="post reveal" id="hobbies">
+        <h2>My Interests & Hobbies</h2>
+        <div class="meta">Learning • Tech</div>
+        <p>I like reading and programming. Books and practical projects help me improve English and technical vocabulary.</p>
+        <div class="image">
+          <img src="books.jpg" alt="Books on desk" data-full="AQUI-LA-IMAGEN-BOOKS">
+        </div>
+      </article>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="card reveal">
+        <h3 style="margin:0 0 8px 0">About the author</h3>
+        <p class="small">Alex Junior Trujillo Pardo — SENA. This portfolio shows written and multimedia activities from the English course.</p>
+      </div>
+
+      <div class="card reveal">
+        <h4 style="margin:0 0 8px 0">Quick links</h4>
+        <div class="tags">
+          <a class="tag" href="#critical">Critical</a>
+          <a class="tag" href="#crime">Crime</a>
+          <a class="tag" href="#travel">Travel</a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h4 style="margin:0 0 8px 0">Instructions</h4>
+        <p class="small" style="margin:0 0 8px 0">Replace the placeholders (AQUI-LA-IMAGEN-...) with image URLs or local paths. Then open the file in a browser.</p>
+        <p style="margin:10px 0 0 0"><button class="btn" onclick="openLightboxSample()">Open sample image</button></p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="small">Created for SENA English course — Alex Junior Trujillo Pardo</div>
+  </footer>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" onclick="closeLightbox(event)">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- BACK TO TOP -->
+<button id="backTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="display:none">↑</button>
+
+<script>
+  // THEME TOGGLE
+  const themeBtn = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const saved = localStorage.getItem('theme');
+
+  function applyTheme(t){
+    if(t === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent = 'Light'; }
+    else { document.documentElement.removeAttribute('data-theme'); themeBtn.textContent = 'Dark'; }
+  }
+
+  if(saved) applyTheme(saved);
+  else if(prefersDark) applyTheme('dark');
+  else applyTheme('light');
+
+  themeBtn.onclick = () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  };
+
+  // COLLAPSE
+  function toggleCollapse(id){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const isOpen = el.style.maxHeight && el.style.maxHeight !== '0px';
+    if(isOpen){ el.style.maxHeight = null; }
+    else { el.style.maxHeight = el.scrollHeight + 'px'; }
+  }
+
+  // LIGHTBOX
+  document.querySelectorAll('img[data-full]').forEach(img=>{
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', e=>{
+      const src = img.getAttribute('data-full') || img.src;
+      openLightbox(src, img.alt || '');
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  function openLightbox(src, alt=''){
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden','false');
+  }
+  function closeLightbox(e){
+    if(e.target === lightbox || e.target === lightboxImg) {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden','true');
+      setTimeout(()=> lightboxImg.src = '', 200);
+    }
+  }
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape') closeLightbox({target:lightbox});
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting) en.target.classList.add('visible');
+    });
+  },{threshold:0.12});
+  reveals.forEach(r=>observer.observe(r));
+
+  // BACK TO TOP visibility
+  const back = document.getElementById('backTop');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 400) back.style.display = 'block'; else back.style.display = 'none';
+  });
+
+  // DOWNLOAD HTML (simple)
+  function downloadHTML(){
+    const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'blog_alex_trujillo.html';
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  }
+
+  // Sample open
+  function openLightboxSample(){
+    // If you left placeholder, this opens the first image placeholder to check the lightbox.
+    const sample = document.querySelector('img[data-full]');
+    if(sample && sample.getAttribute('data-full') && sample.getAttribute('data-full').startsWith('http')){
+      openLightbox(sample.getAttribute('data-full'));
+    } else {
+      alert('Replace placeholders with real image URLs to preview.');
+    }
+  }
+</script>
+</body>
+</html>
